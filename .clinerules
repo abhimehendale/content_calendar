@@ -1,0 +1,37 @@
+# Coding standards
+- Python 3.11+; prefer type hints, pydantic settings, SQLModel/SQLAlchemy for DB.
+- Frontend prototypes: Streamlit. Follow clean, minimal UI; no global state leaks.
+- Use virtualenv/uv; write a Makefile or `justfile` for common commands.
+- Write small, composable modules; keep functions < 60 lines where possible.
+- Create/update README with exact run steps after any change.
+
+# Planning & execution
+- Always produce: (1) Plan, (2) File diff list, (3) Commands to run, (4) Rollback steps.
+- Ask before running any command or installing deps. Use short, iterative plans (≤8 steps).
+- After each act-cycle, run the app/tests and verify the acceptance criteria.
+
+# Repo hygiene
+- Create/maintain: requirements.txt (or pyproject), .env.example, .gitignore.
+- Never commit secrets. Read env from `.env` only; document required keys.
+
+# Tests & quality
+- Add `pytest` tests for new modules.
+- Run `ruff` + `black` on write; fail CI if lint/type check fails.
+- For prompt templates, keep them in `core/prompts/*.j2` and unit-test JSON outputs.
+
+# UX rules for this project
+- Provide copy-to-clipboard buttons for generated text.
+- Export features must confirm success and show where the file went.
+
+# Documentation
+- Update README sections: Setup, Run locally, Env vars, Common commands, Troubleshooting.
+- Generate minimal screenshots/GIF of the working flow when asked.
+
+# Security & privacy
+- Log minimal info; no API keys or raw PII in logs.
+- Use least-privileged service accounts for Google/Notion.
+
+# Done definition (per task)
+- Acceptance criteria in TASK.md satisfied.
+- All commands in README verified locally.
+- Lint + tests green; demo flows recorded in NOTES.md if requested.
